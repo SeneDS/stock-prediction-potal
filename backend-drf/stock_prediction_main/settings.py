@@ -41,7 +41,9 @@ INSTALLED_APPS = [
     'rest_framework',
     'accounts',
     'api',
-    'corsheaders'
+    'corsheaders',
+    'rest_framework_simplejwt',
+    'drf_yasg',
 ]
 
 MIDDLEWARE = [
@@ -136,3 +138,25 @@ CORS_ALLOWED_ORIGINS = [
 "http://localhost:5173",
 ]
 
+REST_FRAMEWORK = {
+
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
+
+}
+
+SWAGGER_SETTINGS = {
+    "USE_SESSION_AUTH": False,   # masque "Django Login"
+    "SECURITY_DEFINITIONS": {
+        "Bearer": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header",
+            # tu mettras:  Authorization: Bearer <ACCESS_TOKEN>
+        }
+    },
+}
