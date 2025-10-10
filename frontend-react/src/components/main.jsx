@@ -1,6 +1,8 @@
 import React from 'react'
 import Button from './button.jsx'
 
+
+
 const Main = () => {
   return (
     <>
@@ -13,6 +15,7 @@ const Main = () => {
             <Button text="Login" class="btn-outline-info" />
         </div>
       </div>
+      
     </>
   )
 }
