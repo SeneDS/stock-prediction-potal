@@ -1,5 +1,4 @@
-import React, { useContext } from 'react'
-import { useState } from 'react'
+import React, { useContext , useEffect, useState} from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import axios from 'axios'
@@ -13,6 +12,11 @@ const login = () => {
        const navigate = useNavigate()
        const [error, setError] = useState()
        const {isLoggedIn, setIsLoggedIn} = useContext(AuthContext)
+      useEffect(() => {
+        if (isLoggedIn || localStorage.getItem('access_token')) {
+          navigate('/dashboard'); // dsi éjà connecté -> on renvoie à l'accueil (ou /dashboard)
+        }
+      }, [isLoggedIn, navigate]);
 
        const handleLogin = async (e) => {
         e.preventDefault();
@@ -22,8 +26,8 @@ const login = () => {
 
         try {
           const response = await axios.post('http://127.0.0.1:8000/api/v1/token/', userData)
-          localStorage.setItem('accessToken', response.data.access)
-          localStorage.setItem('refreshToken', response.data.refresh)
+          localStorage.setItem('access_token', response.data.access)
+          localStorage.setItem('refresh_token', response.data.refresh)
           console.log("Login successful");
           setIsLoggedIn (true)
           navigate ('/')
@@ -56,7 +60,7 @@ const login = () => {
 
                   {error && <div className='text-danger'>{error}</div> }
                     {loading ? (
-                        <button type='submit' className='btn btn-info d-block mx-auto' disable> <FontAwesomeIcon icon={faSpinner} spin/> Logging in... </button>
+                        <button type='submit' className='btn btn-info d-block mx-auto' disabled> <FontAwesomeIcon icon={faSpinner} spin/> Logging in... </button>
                     ): (
                      <button type='submit' className='btn btn-info d-block mx-auto'>Login</button>
   

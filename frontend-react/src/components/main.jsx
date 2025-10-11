@@ -12,7 +12,7 @@ const Main = () => {
             <h1 className='text-light'>Stock Prediction Portal</h1>
             <p className='text-light' lead >Welcome to the Stock Prediction Portal. Here you can find the latest stock predictions and trends.</p>
 
-            <Button text="Login" class="btn-outline-info" />
+            <Button text="Explore Now" class="btn-outline-info" />
         </div>
       </div>
       

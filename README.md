@@ -134,3 +134,5 @@ Quand votre access token expire :
 - Redoc (drf-yasg) : `http://127.0.0.1:8000/redoc/`  
 - Spectacular Swagger UI : `http://127.0.0.1:8000/api/schema/swagger-ui/`  
 - Spectacular Redoc : `http://127.0.0.1:8000/api/schema/redoc/`
+
+![alt text](image.png)
