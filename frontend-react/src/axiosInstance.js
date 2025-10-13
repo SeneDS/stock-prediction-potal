@@ -3,7 +3,7 @@ import axios from "axios";
 const baseURL = import.meta.env.VITE_BACKEND_BASE_API; // ex: "http://127.0.0.1:8000/api/v1/"
 const apiBase = baseURL.endsWith("/") ? baseURL : baseURL + "/";
 
-const axiosInstance = axios.create({
+const ance = axios.create({
   baseURL: apiBase,
   headers: {
     "Content-Type": "application/json",
@@ -11,7 +11,7 @@ const axiosInstance = axios.create({
 });
 
 // Request interceptor
-axiosInstance.interceptors.request.use(
+ance.interceptors.request.use(
   function (config) {
     const accessToken = localStorage.getItem("access_token");
     if (accessToken) {
@@ -27,7 +27,7 @@ axiosInstance.interceptors.request.use(
 );
 
 // Response interceptor
-axiosInstance.interceptors.response.use(
+ance.interceptors.response.use(
   function (response) {
     return response;
   },
@@ -71,7 +71,7 @@ axiosInstance.interceptors.response.use(
         // Réessayer la requête initiale avec le nouveau token
         originalRequest.headers = originalRequest.headers || {};
         originalRequest.headers["Authorization"] = `Bearer ${newAccess}`;
-        return axiosInstance(originalRequest);
+        return ance(originalRequest);
       } catch (e) {
         // refresh échoué -> cleanup + redirection
         localStorage.removeItem("access_token");
@@ -85,4 +85,4 @@ axiosInstance.interceptors.response.use(
   }
 );
 
-export default axiosInstance;
+export default ance;
