@@ -1,25 +1,81 @@
-Important Disclaimer: Understanding Our Prediction Approach
+---
 
-Important Disclaimer:
+# 📊 Stock Prediction Portal
 
-In this stock prediction portal project, we are predicting the previous 30% of the data against the test data of the previous 30%, not the next day, next week, or next month’s price, because stock price movements are highly unpredictable and influenced by countless external factors. The model is trained on historical data and aims to identify patterns from the past, which helps to evaluate its performance based on known data rather than making uncertain future predictions. This approach allows us to assess the accuracy of the model in a controlled environment without the risk of inaccurate future forecasts.
+Bienvenue dans le **Stock Prediction Portal**, une application web moderne développée avec **Django** (backend) et **React** (frontend).  
+Ce projet est conçu **à des fins éducatives**, principalement pour apprendre à :
 
-Important: This prediction model should NOT be implemented in real stock market trading. It is developed purely for educational purposes to help you understand the principles of machine learning and stock market data. Relying on this model for actual investments or real money can lead to significant financial risks.
+- 🔧 Développer des **API REST** robustes avec Django
+- 🎨 Créer des **interfaces utilisateur dynamiques** avec React
+- 🧠 Intégrer des modèles de machine learning de manière simple et pédagogique
 
+---
 
-You have come too far! A little more to go...
+## 🛠️ Technologies utilisées
 
-Congratulations on making it this far with me! I am truly grateful for your time and for being with me on this journey. 🎉
+| Outil        | Rôle dans le projet                          |
+|--------------|----------------------------------------------|
+| 🐍 Django    | Backend, API REST, gestion des données       |
+| ⚛️ React      | Frontend interactif et responsive            |
+| 🔗 Axios      | Communication entre React et Django API      |
+| 📊 yfinance, Pandas, numpy & Scikit-learn matplotlib,       | Collecte et preparation  des données boursières          |
+| 🎯tensorflow & keras  | Modélisation machine learning |
 
+---
 
-I hope you already have my GitHub repository link. However, if you've missed it, here's the link:
+## 🎯 Objectif pédagogique
 
-https://github.com/dev-rathankumar/stock-prediction-portal
+Ce projet ne vise **pas** à prédire les marchés financiers.  
+Il sert à :
 
+- Comprendre comment structurer un projet **full-stack**
+- Apprendre à **connecter un frontend React à une API Django**
+- Visualiser des données et simuler des prédictions dans un cadre contrôlé
 
-And for all the resources used in this section are here:
+---
 
-https://github.com/dev-rathankumar/stock-prediction-portal/tree/main/Resources
+## ⚠️ Avertissement
 
+> Ce projet est **strictement éducatif**. Les prédictions sont basées sur des données historiques et ne doivent **jamais** être utilisées pour des décisions financières réelles.
 
-Once again, if you need any help, don't hesitate to ask!
+---
+
+## 🚀 Lancer le projet
+
+### Backend Django
+
+```bash
+cd backend
+python -m venv env
+source env/bin/activate
+pip install -r requirements.txt
+python manage.py runserver
+```
+
+### Frontend React
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+---
+
+## 📚 Ressources utiles
+
+- 🔗 [Dépôt GitHub principal](https://github.com/dev-rathankumar/stock-prediction-portal)
+- 📁 [Ressources du projet](https://github.com/dev-rathankumar/stock-prediction-portal/tree/main/Resources)
+
+---
+
+## 🙌 Remerciements
+
+Merci d’avoir exploré ce projet ! Si tu as des questions ou des suggestions, n’hésite pas à ouvrir une issue ou à me contacter.
+
+---
+##  ANNEXES
+![alt text](image-1.png)
+![alt text](image2.png)
+
+---

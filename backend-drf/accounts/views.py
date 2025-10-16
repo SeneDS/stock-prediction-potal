@@ -1,16 +1,33 @@
-from django.shortcuts import render
-from .serializers import RegisterSerializer, UserSerializer
-from rest_framework import generics, viewsets, permissions
-from django.contrib.auth.models import User
-from rest_framework.permissions import AllowAny
+# accounts/views.py
+from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
+from rest_framework.response import Response
+from django.contrib.auth.models import User, Group
+
+from .serializers import RegisterSerializer, UserSerializer
 
 
+
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
 
 class UserViewSet(viewsets.ModelViewSet):
-    queryset = User.objects.all()
+    """
+    /api/v1/users/                (admin) list, create
+    /api/v1/users/{id}/           (admin) retrieve, update, delete
+    /api/v1/users/me/             (auth)  profil du user courant
+    /api/v1/users/{id}/add-group/ (admin) ajoute un groupe
+    /api/v1/users/{id}/remove-group/ (admin) retire un groupe
+    """
+    queryset = User.objects.all().order_by("id")
     serializer_class = UserSerializer
-    permission_classes = [permissions.IsAdminUser]  # seuls les admins/staff peuvent manipuler les users
+    permission_classes = [permissions.IsAdminUser]  # par défaut : admin/staff
+
+    @action(detail=False, methods=["get"], permission_classes=[permissions.IsAuthenticated])
+    def me(self, request):
+        """Profil de l'utilisateur courant."""
+        ser = self.get_serializer(request.user)
+        return Response(ser.data, status=200)
 
     @action(methods=['post'], detail=True, url_path='add-group')
     def add_group(self, request, pk=None):
@@ -22,8 +39,15 @@ class UserViewSet(viewsets.ModelViewSet):
             group = Group.objects.get(name=name)
         except Group.DoesNotExist:
             return Response({"detail": f"Groupe '{name}' introuvable."}, status=404)
+
         user.groups.add(group)
-        return Response(UserSerializer(user).data)
+
+        # si on ajoute 'staff', active is_staff
+        if name == "staff" and not user.is_staff:
+            user.is_staff = True
+            user.save()
+
+        return Response(UserSerializer(user).data, status=200)
 
     @action(methods=['post'], detail=True, url_path='remove-group')
     def remove_group(self, request, pk=None):
@@ -35,17 +59,18 @@ class UserViewSet(viewsets.ModelViewSet):
             group = Group.objects.get(name=name)
         except Group.DoesNotExist:
             return Response({"detail": f"Groupe '{name}' introuvable."}, status=404)
+
         user.groups.remove(group)
-        
-        #désactiver is_staff si on retire 'staff' et qu’il ne reste plus de rôle donnant staff
+
+        # si on retire 'staff' et qu'il n'est plus dans ce groupe, désactive is_staff
         if name == "staff" and user.is_staff and not user.groups.filter(name="staff").exists():
             user.is_staff = False
             user.save()
-        return Response(UserSerializer(user).data)
-    
-    
 
-# Create your views here.
+        return Response(UserSerializer(user).data, status=200)
+
+
+
 
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()

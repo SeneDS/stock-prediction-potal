@@ -187,3 +187,7 @@ thumb
 sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/django,react
+
+essai.py
+test_integration_api.py
+
