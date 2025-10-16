@@ -1,5 +1,5 @@
 # accounts/views.py
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets,mixins, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.contrib.auth.models import User, Group
@@ -69,10 +69,15 @@ class UserViewSet(viewsets.ModelViewSet):
 
         return Response(UserSerializer(user).data, status=200)
 
+'''
 
-
-
-class RegisterView(generics.CreateAPIView):
+Vue que les DefaultRouter n’acceptent que des ViewSet (ou GenericViewSet + mixins). 
+j'ai remplacé le generic view GenericViewSet + mixins. 
+Je ne l'ai pas transformé en model viewset parce que ce dernier xpose list/retrieve/update/destroy en plus de create. 
+Or Pour cet endpoint d’inscription publique, je ne veux que create (POST) et rien d’autre accessible à tout le monde.
+De plus j'utilise un serializer différent pour créer (hash du mot de passe, groupes par défaut) vs afficher/modifier un user (champs read-only, pas de mot de passe). Mélanger ça dans un seul ViewSet peut compliquer la logique de permissions & serializers.
+'''
+class RegisterViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
     queryset = User.objects.all()
     serializer_class = RegisterSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [permissions.AllowAny]
